@@ -1,0 +1,98 @@
+static-analysis	7. pytest (including Java server)	﻿2026-12-12T14:12:39.0716680Z ##[group]Run python scripts/checks.py pytest
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0716989Z ^[[36;1mpython scripts/checks.py pytest^[[0m
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0746495Z shell: /usr/bin/bash -e {0}
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0746698Z env:
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0746921Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0747264Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0747595Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0747901Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0748195Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0748490Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0748831Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0749198Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0749500Z   MAVEN_ARGS: -ntp
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:39.0749724Z ##[endgroup]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3116168Z $ python -m pytest -q
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3116669Z FFF..................................................................... [ 59%]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3117040Z ..................................................                       [100%]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3117332Z =================================== FAILURES ===================================
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3117693Z _____________ TestServerClientSystem.test_client_register_success ______________
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3117942Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3118139Z self = <TestServerClientSystem.TestServerClientSystem object at 0x7973fb9dd070>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3118543Z client = <ru.hse.client.Client.Client object at 0x7973fa5b03e0>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3118774Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3118884Z     def test_client_register_success(self, client):
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3119210Z >       account = client.register(f"register_{uuid4().hex}", "somePassword")
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3119445Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3119573Z tests/ru/hse/client/TestServerClientSystem.py:82: 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3119862Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3120143Z src/ru/hse/client/Client.py:37: in register
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3120396Z     self._raise_latest_exception(size)
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3120646Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3120817Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3120958Z self = <ru.hse.client.Client.Client object at 0x7973fa5b03e0>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3121222Z previous_count = 0
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3121329Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3121502Z     def _raise_latest_exception(self, previous_count: int) -> NoReturn:
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3122110Z         exceptions = self.account_manager.get_exceptions()[previous_count:]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3122407Z         if exceptions:
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3122608Z >           raise exceptions[-1]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3123108Z E           ru.hse.OperationException.OperationException: UNDEFINED ERROR[404 Client Error: Not Found for url: http://127.0.0.1:7000/register]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3123511Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3123642Z src/ru/hse/client/Client.py:30: OperationException
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3123977Z _______________ TestServerClientSystem.test_client_login_success _______________
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3124360Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3124552Z self = <TestServerClientSystem.TestServerClientSystem object at 0x7973fb5ed9d0>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3124933Z client = <ru.hse.client.Client.Client object at 0x7973fa5b09e0>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3125131Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3125226Z     def test_client_login_success(self, client):
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3125480Z         login = f"relogin_{uuid4().hex}"
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3125738Z >       account = client.register(login, "somePassword")
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3125914Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3126032Z tests/ru/hse/client/TestServerClientSystem.py:89: 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3126306Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3126742Z src/ru/hse/client/Client.py:37: in register
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3126978Z     self._raise_latest_exception(size)
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3127217Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3127391Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3127512Z self = <ru.hse.client.Client.Client object at 0x7973fa5b09e0>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3127771Z previous_count = 0
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3127872Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3128020Z     def _raise_latest_exception(self, previous_count: int) -> NoReturn:
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3128378Z         exceptions = self.account_manager.get_exceptions()[previous_count:]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3128662Z         if exceptions:
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3128853Z >           raise exceptions[-1]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3129299Z E           ru.hse.OperationException.OperationException: UNDEFINED ERROR[404 Client Error: Not Found for url: http://127.0.0.1:7000/register]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3129685Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3129783Z src/ru/hse/client/Client.py:30: OperationException
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3130111Z ________________ TestServerClientSystem.test_balance_operations ________________
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3130342Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3130522Z self = <TestServerClientSystem.TestServerClientSystem object at 0x7973fb5ef890>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3130904Z client = <ru.hse.client.Client.Client object at 0x7973fa5b1490>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3131093Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3131196Z     def test_balance_operations(self, client):
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3131497Z >       account = client.register(f"balance_{uuid4().hex}", "somePassword")
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3131714Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3131819Z tests/ru/hse/client/TestServerClientSystem.py:96: 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3132093Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3132361Z src/ru/hse/client/Client.py:37: in register
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3132589Z     self._raise_latest_exception(size)
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3132830Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3133013Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3133143Z self = <ru.hse.client.Client.Client object at 0x7973fa5b1490>
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3133397Z previous_count = 0
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3133493Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3133642Z     def _raise_latest_exception(self, previous_count: int) -> NoReturn:
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3134008Z         exceptions = self.account_manager.get_exceptions()[previous_count:]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3134440Z         if exceptions:
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3134631Z >           raise exceptions[-1]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3135084Z E           ru.hse.OperationException.OperationException: UNDEFINED ERROR[404 Client Error: Not Found for url: http://127.0.0.1:7000/register]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3135595Z 
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3135707Z src/ru/hse/client/Client.py:30: OperationException
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3135995Z =========================== short test summary info ============================
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3136916Z FAILED tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_register_success - ru.hse.OperationException.OperationException: UNDEFINED ERROR[404 Client Error: Not Found for url: http://127.0.0.1:7000/register]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3138148Z FAILED tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_login_success - ru.hse.OperationException.OperationException: UNDEFINED ERROR[404 Client Error: Not Found for url: http://127.0.0.1:7000/register]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3139333Z FAILED tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_balance_operations - ru.hse.OperationException.OperationException: UNDEFINED ERROR[404 Client Error: Not Found for url: http://127.0.0.1:7000/register]
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3140046Z 3 failed, 119 passed in 8.76s
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3140235Z Exit code: 1
+static-analysis	7. pytest (including Java server)	2026-12-12T14:12:48.3222155Z ##[error]Process completed with exit code 1.

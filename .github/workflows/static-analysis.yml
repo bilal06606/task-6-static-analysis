@@ -1,0 +1,58 @@
+name: Static analysis and tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: '1. black --check --diff'
+        run: python scripts/checks.py black
+      - name: '2. flake8 (src)'
+        run: python scripts/checks.py flake8
+      - name: '3. Cognitive complexity <= 7'
+        run: python scripts/checks.py complexity
+      - name: '4. pyrefly (original configuration)'
+        run: python scripts/checks.py pyrefly
+      - name: '5. vulture (src and tests)'
+        run: python scripts/checks.py vulture
+      - name: '6. bandit (src, all severity levels)'
+        run: python scripts/checks.py bandit
+      - name: '7. pytest (including Java server)'
+        run: python scripts/checks.py pytest
+      - name: 'Additional analysis of tests'
+        run: python scripts/checks.py analyze-tests
+      - name: Publish report in job summary
+        if: always()
+        run: cat reports/actual.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload report and full logs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: static-analysis-report
+          path: |
+            reports/actual.md
+            reports/analysis.md
+            reports/before/
+            reports/ci/
+          if-no-files-found: error
